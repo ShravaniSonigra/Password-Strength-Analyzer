@@ -1,0 +1,56 @@
+import math
+import string
+
+# Load common passwords
+def load_common_passwords(filename):
+    try:
+        with open(filename, "r") as file:
+            return set(line.strip() for line in file)
+    except FileNotFoundError:
+        return set()
+
+# Check character types
+def check_character_types(password):
+    has_upper = any(c.isupper() for c in password)
+    has_lower = any(c.islower() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_symbol = any(c in string.punctuation for c in password)
+
+    return has_upper, has_lower, has_digit, has_symbol
+
+# Calculate character set size
+def get_charset_size(has_upper, has_lower, has_digit, has_symbol):
+    size = 0
+    if has_lower:
+        size += 26
+    if has_upper:
+        size += 26
+    if has_digit:
+        size += 10
+    if has_symbol:
+        size += len(string.punctuation)
+    return size
+
+
+
+# Main program
+def main():
+
+    print("\n--- Password Strength Analyzer ---\n")
+
+    password = input("Enter password: ")
+
+    common_passwords = load_common_passwords("common_passwords.txt")
+
+    has_upper, has_lower, has_digit, has_symbol = check_character_types(password)
+
+    charset_size = get_charset_size(has_upper, has_lower, has_digit, has_symbol)
+
+    
+    print("\n--- Password Analysis Report ---")
+
+    print("Password Length:", len(password))
+    
+
+if __name__ == "__main__":
+    main()
