@@ -47,7 +47,26 @@ def classify_strength(entropy):
         return "Strong"
 
 
+# Generate suggestions
+def generate_suggestions(password, has_upper, has_lower, has_digit, has_symbol):
+    suggestions = []
 
+    if len(password) < 12:
+        suggestions.append("Increase password length to at least 12 characters")
+
+    if not has_upper:
+        suggestions.append("Add uppercase letters")
+
+    if not has_lower:
+        suggestions.append("Add lowercase letters")
+
+    if not has_digit:
+        suggestions.append("Include numbers")
+
+    if not has_symbol:
+        suggestions.append("Add special characters like @#$%")
+
+    return suggestions
 
 # Main program
 def main():
