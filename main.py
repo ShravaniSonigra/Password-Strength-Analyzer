@@ -81,10 +81,29 @@ def main():
 
     charset_size = get_charset_size(has_upper, has_lower, has_digit, has_symbol)
 
-    
+    entropy = calculate_entropy(password, charset_size)
+
+    strength = classify_strength(entropy)
+
+    suggestions = generate_suggestions(password, has_upper, has_lower, has_digit, has_symbol)
+
     print("\n--- Password Analysis Report ---")
 
     print("Password Length:", len(password))
+    print("Entropy: {:.2f} bits".format(entropy))
+    print("Strength:", strength)
+
+    if password in common_passwords:
+        print("\n⚠ Warning: This is a commonly used password!")
+
+    print("\nSuggestions:")
+    if suggestions:
+        for s in suggestions:
+            print("-", s)
+    else:
+        print("Your password is strong!")
+
+    print("\n--------------------------------")
     
 
 if __name__ == "__main__":
